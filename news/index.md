@@ -2,6 +2,8 @@
 
 ## ctoclient 0.2.3
 
+CRAN release: 2026-10-04
+
 - Removes platform-dependent assertions from the datetime tests, which
   failed on CRAN’s macOS builder although the parser itself was correct
 
