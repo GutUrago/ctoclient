@@ -84,7 +84,7 @@ cto_form_languages <- function(form_id) {
   assert_form_id(form_id)
 
   url_path <- str_glue("forms/{form_id}/languages")
-  session <- req_url_query(session, t = as.double(Sys.time()) * 1000)
+  session <- req_url_query(session, t = round(as.double(Sys.time()) * 1000))
 
   if (get_verbose()) {
     cli_progress_step(
@@ -125,7 +125,7 @@ cto_form_stata_template <- function(
     lang = lang,
     csvPath = csv_dir,
     stataPath = dta_dir,
-    t = as.double(Sys.time()) * 1000
+    t = round(as.double(Sys.time()) * 1000)
   )
 
   query <- drop_nulls_recursive(query)
@@ -170,7 +170,7 @@ cto_form_printable <- function(
     relevancies = if (relevancies) "on" else NULL,
     constraints = if (constraints) "on" else NULL,
     download = 1,
-    t = as.double(Sys.time()) * 1000
+    t = round(as.double(Sys.time()) * 1000)
   )
 
   query <- drop_nulls_recursive(query)
@@ -212,7 +212,7 @@ cto_form_mail_template <- function(
   query <- list(
     type = type,
     groupnames = group_names,
-    t = as.double(Sys.time()) * 1000
+    t = round(as.double(Sys.time()) * 1000)
   )
 
   query <- drop_nulls_recursive(query)

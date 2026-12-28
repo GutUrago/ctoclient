@@ -57,7 +57,7 @@ cto_form_metadata <- function(form_id) {
   assert_form_id(form_id)
 
   url_path <- str_glue("forms/{form_id}/files")
-  session <- req_url_query(session, t = as.numeric(Sys.time()) * 1000)
+  session <- req_url_query(session, t = round(as.numeric(Sys.time()) * 1000))
 
   if (get_verbose()) {
     cli_progress_step(
